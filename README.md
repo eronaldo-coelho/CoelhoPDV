@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/eronaldo-coelho/CoelhoPDV/main/public/images/coelhopdv.png" alt="CoelhoPDV" width="220">
+  <img src="https://github.com/eronaldo-coelho/CoelhoPDV/blob/main/public/images/coelhopdv.png?raw=true" alt="CoelhoPDV" width="220">
 </p>
 
 # CoelhoPDV
