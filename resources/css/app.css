@@ -1,0 +1,231 @@
+@import 'tailwindcss';
+
+@source '../../resources/js/**/*.tsx';
+@source '../../resources/views/app.blade.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-brand: var(--brand-primary);
+    --color-brand-accent: var(--brand-accent);
+}
+
+:root {
+    /* Tema global fixo: identidade roxa CoelhoPDV */
+    --brand-primary: #7c3aed;
+    --brand-primary-hover: #6d28d9;
+    --brand-sidebar: #3b1578;
+    --brand-topbar: #4c1d95;
+    --brand-accent: #a855f7;
+    --app-background: #f8f7fc;
+    --app-surface: #ffffff;
+    --app-border: #ebe5f5;
+}
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        background: var(--app-background);
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
+    body {
+        background: var(--app-background);
+    }
+
+    *,
+    *::before,
+    *::after {
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+    }
+
+    *::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+    }
+}
+
+.app-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background-color: var(--app-background);
+    background-image: radial-gradient(ellipse at top left, color-mix(in srgb, var(--brand-primary) 5%, transparent), transparent 36rem);
+}
+
+.app-page-frame {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    min-height: calc(100dvh - 10.5rem);
+    margin-bottom: 1rem;
+}
+
+.app-page-frame > :where(div, form, section, main) {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    margin-inline: 0;
+}
+
+@media (min-width: 768px) {
+    .app-page-frame {
+        min-height: calc(100dvh - 7rem);
+    }
+}
+
+.app-main [class~='bg-white'][class*='rounded-2xl'] {
+    background-color: var(--app-surface);
+    border-color: var(--app-border);
+    box-shadow: 0 2px 12px rgb(59 21 120 / 4%);
+}
+
+.app-main input:not([type='checkbox']):not([type='radio']):focus,
+.app-main select:focus,
+.app-main textarea:focus,
+.auth-register input:not([type='checkbox']):not([type='radio']):focus,
+.auth-register select:focus,
+.auth-register textarea:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-primary) 14%, transparent);
+    outline: none;
+}
+
+.app-main :is(button, a, input, select, textarea):focus-visible,
+.auth-register :is(button, a, input, select, textarea):focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--brand-primary) 70%, white);
+    outline-offset: 2px;
+}
+
+.app-main table thead tr {
+    background-color: color-mix(in srgb, var(--brand-primary) 5%, white);
+}
+
+.app-topbar {
+    background: linear-gradient(90deg, var(--brand-sidebar) 0%, var(--brand-topbar) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 20px rgb(59 21 120 / 16%);
+}
+
+:is(.app-shell, .auth-register) [class*='text-blue-600'],
+:is(.app-shell, .auth-register) [class*='text-blue-700'] {
+    color: var(--brand-primary) !important;
+}
+
+:is(.app-shell, .auth-register) [class*='bg-blue-600'] {
+    background-color: var(--brand-primary) !important;
+}
+
+:is(.app-shell, .auth-register) [class*='hover:bg-blue-700']:hover {
+    background-color: var(--brand-primary-hover) !important;
+}
+
+:is(.app-shell, .auth-register) [class*='bg-blue-50'] {
+    background-color: color-mix(in srgb, var(--brand-primary) 7%, white) !important;
+}
+
+:is(.app-shell, .auth-register) [class*='border-blue-200'] {
+    border-color: color-mix(in srgb, var(--brand-primary) 24%, white) !important;
+}
+
+.action-confirm,
+.action-delete,
+.action-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    font-weight: 700;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.action-confirm {
+    background-color: #16a34a !important;
+    color: #fff !important;
+}
+
+.action-confirm:hover:not(:disabled) {
+    background-color: #15803d !important;
+}
+
+.action-delete {
+    background-color: #dc2626 !important;
+    color: #fff !important;
+}
+
+.action-delete:hover:not(:disabled) {
+    background-color: #b91c1c !important;
+}
+
+.action-cancel {
+    border-color: #fecdd3 !important;
+    background-color: #fff1f2 !important;
+    color: #be123c !important;
+}
+
+.action-cancel:hover:not(:disabled) {
+    border-color: #fda4af !important;
+    background-color: #ffe4e6 !important;
+    color: #9f1239 !important;
+}
+
+:is(.action-confirm, .action-delete, .action-cancel):disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+@keyframes page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .app-main > * {
+        animation: page-enter 260ms ease-out both;
+    }
+}
+
+/* Impressão térmica pelo navegador (80mm / 58mm) */
+@media print {
+    body * {
+        visibility: hidden !important;
+    }
+
+    #thermal-print-root,
+    #thermal-print-root * {
+        visibility: visible !important;
+    }
+
+    #thermal-print-root {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: var(--thermal-width, 80mm) !important;
+        max-width: var(--thermal-width, 80mm) !important;
+        margin: 0 !important;
+        padding: 4mm !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        border: none !important;
+        z-index: 99999 !important;
+    }
+
+    @page {
+        margin: 0;
+        size: auto;
+    }
+}

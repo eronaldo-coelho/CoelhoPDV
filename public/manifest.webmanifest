@@ -1,0 +1,16 @@
+{
+  "name": "CoelhoPDV",
+  "short_name": "CoelhoPDV",
+  "description": "CoelhoPDV — frente de caixa, delivery e gestão para sua loja",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#ffffff",
+  "theme_color": "#1e1b4b",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/images/coelhopdv-favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/images/coelhopdv-favicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

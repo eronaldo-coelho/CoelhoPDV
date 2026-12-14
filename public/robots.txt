@@ -1,0 +1,25 @@
+User-agent: *
+Allow: /
+Allow: /quem-somos
+Allow: /funcionalidades
+Allow: /segmentos
+Allow: /planos
+Allow: /contato
+Allow: /termos-de-uso
+Allow: /privacidade
+
+Disallow: /login
+Disallow: /cadastro
+Disallow: /dashboard
+Disallow: /pdv
+Disallow: /caixa
+Disallow: /estoque
+Disallow: /delivery
+Disallow: /crm
+Disallow: /whatsapp
+Disallow: /configuracoes
+Disallow: /nfe
+Disallow: /orders
+Disallow: /webhooks
+
+Sitemap: https://coelhopdv.com.br/sitemap.xml

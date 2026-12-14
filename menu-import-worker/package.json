@@ -1,0 +1,19 @@
+{
+  "name": "coelhopdv-menu-import-worker",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.18"
+  },
+  "scripts": {
+    "start": "node --max-old-space-size=512 worker.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cheerio": "^1.1.2",
+    "sharp": "^0.35.6"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
+  }
+}
