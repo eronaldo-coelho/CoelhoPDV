@@ -18,3 +18,8 @@ storage/logs/*
 
 public/build
 public/hot
+
+.claude/skills/
+.vscode/
+.well-known/acme-challenge/
+tests/
