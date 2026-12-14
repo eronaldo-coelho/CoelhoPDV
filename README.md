@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/eronaldo-coelho/CoelhoPDV/main/public/images/coelhopdv.png" alt="CoelhoPDV" width="220">
+</p>
+
 # CoelhoPDV
 
 <p align="center">
